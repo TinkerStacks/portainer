@@ -4,10 +4,15 @@ Docker Compose setup for running [Portainer CE](https://www.portainer.io/) as a 
 
 Two files are provided:
 
-| File                           | Use for                                                                                                                                       |
-|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `docker-compose.yml`           | Standard Docker hosts. Includes CPU, memory and PID limits.                                                                                   |
-| `docker-compose.synology.yml`  | Override for Synology NAS (Container Manager). Use it together with `docker-compose.yml`. It mounts Synology's Docker volumes directory and removes resource limits and `start_interval`, which Synology's Docker version doesn't support. |
+| File                          | Use for                                                                                                                                                                                                                                    |
+|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `docker-compose.yml`          | Standard Docker hosts. Includes CPU, memory and PID limits.                                                                                                                                                                                |
+| `docker-compose.synology.yml` | Override for Synology NAS (Container Manager). Use it together with `docker-compose.yml`. It mounts Synology's Docker volumes directory and removes resource limits and `start_interval`, which Synology's Docker version doesn't support. |
+
+## Requirements
+
+- Docker Engine with Compose v2
+- Synology only: Container Manager with Compose support
 
 ## Quick start
 
@@ -43,14 +48,14 @@ All settings are optional. Put overrides in `.env` next to the compose files; st
 
 The **Default** column is what the compose files use when a variable is unset; `.env.example` lists the same values.
 
-| Variable                       | Default                    | Description                                             |
-|--------------------------------|----------------------------|---------------------------------------------------------|
-| `TZ`                           | `Europe/Athens`            | Container timezone.                                     |
-| `PORTAINER_TUNNEL_BIND`        | `0.0.0.0`                  | Host address for the Edge Agent port `8000`.            |
-| `PORTAINER_CPU_LIMIT`          | `1.0`                      | CPU limit (standard compose file only).                 |
-| `PORTAINER_MEMORY_LIMIT`       | `512m`                     | Memory limit (standard compose file only).              |
-| `PORTAINER_MEMORY_RESERVATION` | `128m`                     | Memory reservation (standard compose file only).        |
-| `PORTAINER_PIDS_LIMIT`         | `200`                      | Max processes (standard compose file only).             |
+| Variable                       | Default                    | Description                                              |
+|--------------------------------|----------------------------|----------------------------------------------------------|
+| `TZ`                           | `Europe/Athens`            | Container timezone.                                      |
+| `PORTAINER_TUNNEL_BIND`        | `0.0.0.0`                  | Host address for the Edge Agent port `8000`.             |
+| `PORTAINER_CPU_LIMIT`          | `1.0`                      | CPU limit (standard compose file only).                  |
+| `PORTAINER_MEMORY_LIMIT`       | `512M`                     | Memory limit (standard compose file only).               |
+| `PORTAINER_MEMORY_RESERVATION` | `128M`                     | Memory reservation (standard compose file only).         |
+| `PORTAINER_PIDS_LIMIT`         | `200`                      | Max processes (standard compose file only).              |
 | `SYNOLOGY_DOCKER_VOLUMES`      | `/volume1/@docker/volumes` | Synology's Docker volumes path (Synology override only). |
 
 ## What's included

@@ -38,12 +38,12 @@ services:
           # noinspection ComposeUnknownValues
           cpus: "${PORTAINER_CPU_LIMIT:-1.0}"
           # noinspection ComposeUnknownValues
-          memory: "${PORTAINER_MEMORY_LIMIT:-512m}"
+          memory: "${PORTAINER_MEMORY_LIMIT:-512M}"
           # noinspection ComposeUnknownValues
           pids: ${PORTAINER_PIDS_LIMIT:-200}
         reservations:
           # noinspection ComposeUnknownValues
-          memory: "${PORTAINER_MEMORY_RESERVATION:-128m}"
+          memory: "${PORTAINER_MEMORY_RESERVATION:-128M}"
 
 networks:
   default:
