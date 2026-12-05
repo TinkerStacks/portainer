@@ -1,0 +1,11 @@
+# Synology NAS (Container Manager) override. Use together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.synology.yml up -d
+services:
+  portainer:
+    volumes:
+      # Lets Portainer see the volumes' real paths on Synology.
+      - ${SYNOLOGY_DOCKER_VOLUMES:-/volume1/@docker/volumes}:/var/lib/docker/volumes
+    healthcheck:
+      # Synology's Docker version doesn't support these.
+      start_interval: !reset null
+    deploy: !reset null
