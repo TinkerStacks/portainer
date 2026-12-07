@@ -89,6 +89,12 @@ On Synology, add `-f docker-compose.yml -f docker-compose.synology.yml` to the `
 
 Portainer mounts `/var/run/docker.sock`, which gives it root-equivalent control over the host. Keep the UI off the public internet and use a strong admin password.
 
+## IPv6
+
+The network is dual-stack: containers get a private (ULA) IPv6 address next to their IPv4 one, so they can reach IPv6 hosts. The range is `NETWORK_SUBNET_V6` (default `fd00:112::/64`); it must not overlap your other Docker networks (the subnet table is in the top-level README). Docker needs IPv6 firewalling for this (`ip6tables`, on by default in current releases; otherwise set `"ip6tables": true` in `/etc/docker/daemon.json`).
+
+The web UI (`9443`) listens on `127.0.0.1` and `[::1]`. The Edge tunnel port `8000` is published on IPv4 (`PORTAINER_TUNNEL_BIND`, default all addresses) and IPv6 (`PORTAINER_TUNNEL_BIND_V6`, default all addresses).
+
 ## Updates
 
 Image tags are pinned in `docker-compose.yml`. [Dependabot](.github/dependabot.yml) checks them weekly and opens a pull request for each new version. After merging one, run:
