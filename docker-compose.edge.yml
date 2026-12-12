@@ -1,0 +1,8 @@
+# Optional override: publishes the Edge Agent tunnel port (8000).
+# Only needed if you manage remote hosts with Portainer Edge Agents. Merge it over docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.edge.yml up -d
+services:
+  portainer:
+    ports:
+      - "${PORTAINER_TUNNEL_BIND:-0.0.0.0}:8000:8000"
+      - "[${PORTAINER_TUNNEL_BIND_V6:-::}]:8000:8000"

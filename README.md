@@ -7,6 +7,7 @@ Two files are provided:
 | File                          | Use for                                                                                                                                                                                                                                    |
 |-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `docker-compose.yml`          | Standard Docker hosts. Includes CPU, memory and PID limits.                                                                                                                                                                                |
+| `docker-compose.edge.yml` | Optional override that publishes the Edge Agent tunnel port `8000`. |
 | `docker-compose.synology.yml` | Override for Synology NAS (Container Manager). Use it together with `docker-compose.yml`. It mounts Synology's Docker volumes directory and removes resource limits and `start_interval`, which Synology's Docker version doesn't support. |
 
 ## Requirements
@@ -40,7 +41,7 @@ ssh -L 9443:127.0.0.1:9443 user@docker-host
 
 Portainer uses a self-signed certificate by default, so expect a browser warning.
 
-Port `8000` is the Edge Agent tunnel. It is bound to `0.0.0.0` by default; set `PORTAINER_TUNNEL_BIND=127.0.0.1` if you don't use Edge Agents.
+Port `8000` (Edge Agent tunnel) is not published by default. If you use Edge Agents, add the override: `docker compose -f docker-compose.yml -f docker-compose.edge.yml up -d`; it binds to `PORTAINER_TUNNEL_BIND` (default all addresses).
 
 ## Configuration
 
@@ -51,7 +52,7 @@ The **Default** column is what the compose files use when a variable is unset; `
 | Variable                       | Default                    | Description                                              |
 |--------------------------------|----------------------------|----------------------------------------------------------|
 | `TZ`                           | `Europe/Athens`            | Container timezone.                                      |
-| `PORTAINER_TUNNEL_BIND`        | `0.0.0.0`                  | Host address for the Edge Agent port `8000`.             |
+| `PORTAINER_TUNNEL_BIND`        | `0.0.0.0`                  | Host address for the Edge Agent port `8000` (only with `docker-compose.edge.yml`). |
 | `PORTAINER_CPU_LIMIT`          | `1.0`                      | CPU limit (standard compose file only).                  |
 | `PORTAINER_MEMORY_LIMIT`       | `512M`                     | Memory limit (standard compose file only).               |
 | `PORTAINER_MEMORY_RESERVATION` | `128M`                     | Memory reservation (standard compose file only).         |
@@ -93,7 +94,7 @@ Portainer mounts `/var/run/docker.sock`, which gives it root-equivalent control 
 
 The network is dual-stack: containers get a private (ULA) IPv6 address next to their IPv4 one, so they can reach IPv6 hosts. The range is `NETWORK_SUBNET_V6` (default `fd00:112::/64`); it must not overlap your other Docker networks (the subnet table is in the top-level README). Docker needs IPv6 firewalling for this (`ip6tables`, on by default in current releases; otherwise set `"ip6tables": true` in `/etc/docker/daemon.json`).
 
-The web UI (`9443`) listens on `127.0.0.1` and `[::1]`. The Edge tunnel port `8000` is published on IPv4 (`PORTAINER_TUNNEL_BIND`, default all addresses) and IPv6 (`PORTAINER_TUNNEL_BIND_V6`, default all addresses).
+The web UI (`9443`) listens on `127.0.0.1` and `[::1]`. The Edge tunnel port `8000` is not published unless you add `docker-compose.edge.yml`; then it is on IPv4 (`PORTAINER_TUNNEL_BIND`, default all addresses) and IPv6 (`PORTAINER_TUNNEL_BIND_V6`, default all addresses).
 
 ## Updates
 

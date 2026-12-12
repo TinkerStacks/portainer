@@ -21,8 +21,6 @@ services:
     ports:
       - "127.0.0.1:9443:9443"
       - "[::1]:9443:9443"
-      - "${PORTAINER_TUNNEL_BIND:-0.0.0.0}:8000:8000"
-      - "[${PORTAINER_TUNNEL_BIND_V6:-::}]:8000:8000"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - data:/data
