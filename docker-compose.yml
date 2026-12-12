@@ -48,12 +48,13 @@ services:
 networks:
   default:
     name: portainer
-    # Dual-stack: a private (ULA) IPv6 /64 next to Docker's own IPv4 range. Must not
+    # Dual-stack: a private (ULA) IPv6 /64 next to a private IPv4 range. Must not
     # overlap your other Docker networks (see the subnet table in the tinkerstacks README).
     enable_ipv6: true
     ipam:
       config:
-        - subnet: "${NETWORK_SUBNET_V6:-fd00:112::/64}"
+        - subnet: "${NETWORK_SUBNET_V4:-10.110.2.0/24}"
+        - subnet: "${NETWORK_SUBNET_V6:-fd00:102::/64}"
 
 volumes:
   data:
